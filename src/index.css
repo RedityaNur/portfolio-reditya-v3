@@ -6,19 +6,19 @@
   --font-serif: "Fraunces", ui-serif, Georgia, "Times New Roman", serif;
 
   /* Palet hangat: krem, cokelat, emas */
-  --color-cream: #faf6f0;
-  --color-sand: #f1e8dc;
-  --color-line: #e6d9c8;
+  --color-cream: #ffffff;
+  --color-sand: #f5eee8;
+  --color-line: #e7d8cb;
   --color-cocoa-900: #2b1d16;
   --color-cocoa-800: #3b2a20;
   --color-cocoa-700: #4f372a;
   --color-cocoa-600: #6b4a3a;
   --color-cocoa-500: #866553;
   --color-cocoa-300: #b79c88;
-  --color-gold-600: #a8731f;
-  --color-gold-500: #c08a2e;
-  --color-gold-400: #d9a850;
-  --color-gold-100: #f6e8cc;
+  --color-gold-600: #7a4e2d;
+  --color-gold-500: #96633b;
+  --color-gold-400: #c9996b;
+  --color-gold-100: #f1e4d8;
 }
 
 html {

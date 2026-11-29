@@ -15,9 +15,9 @@ export const profile = {
     "Tertarik dengan dunia desain dan teknologi, serta senang mengeksplorasi ide melalui berbagai karya digital.",
   // Dipisah per paragraf agar nyaman dibaca.
   about: [
-    "Saya memiliki ketertarigen pada dunia teknologi, khususnya UI/UX Design dan Web Design. Selama menjalani perkuliahan, saya telah mempelajari berbagai hal seputar teknologi informasi dan mengerjakan beberapa proyek, baik secara individu maupun kelompok.",
-    "Melalui proyek-proyek tersebut, saya mendapatkan pengalaman dalam membuat desain aplikasi, merancang tampilan website, serta mempelajari bagaimana sebuah aplikasi dapat dibuat agar mudah dipahami dan digunakan.",
-    "Saat ini, saya ingin terus menambah pengetahuan, mengembangkan keterampilan, dan mendapatkan pengalaman baru di dunia kerja, khususnya melalui kesempatan magang.",
+    "Saya tertarik pada dunia teknologi, khususnya UI/UX Design dan Web Design. Selama menjalani perkuliahan, saya telah mempelajari berbagai hal seputar teknologi informasi melalui materi perkuliahan serta mengerjakan berbagai proyek, baik secara individu maupun kelompok.",
+    "Melalui proyek-proyek tersebut, saya mendapatkan pengalaman dalam membuat desain antarmuka aplikasi, merancang tampilan website, serta mempelajari proses pengembangan sebuah aplikasi. Saya juga belajar bagaimana menyusun tampilan yang menarik, memperhatikan kenyamanan pengguna, dan membuat aplikasi agar lebih mudah dipahami serta digunakan.",
+    "Saya terus berusaha menambah pengetahuan, mempelajari hal-hal baru, dan mengembangkan keterampilan di bidang teknologi. Saya percaya bahwa proses belajar dan mencoba hal baru merupakan bagian penting untuk meningkatkan kemampuan diri. Melalui kesempatan magang, saya berharap dapat memperoleh pengalaman di dunia kerja, memperluas wawasan, serta menerapkan ilmu yang telah dipelajari selama perkuliahan.",
   ],
   photo: "/profile.png", // letakkan foto kamu di public/profile.png
   cv: "/cv.pdf",
@@ -53,6 +53,15 @@ export const aboutCards = [
   { title: "Domisili", value: "Yogyakarta" },
 ];
 
+export const skills = [
+  { label: "Figma", icon: "figma" },
+  { label: "UI/UX", icon: "layout" },
+  { label: "HTML / CSS", icon: "code" },
+  { label: "PHP", icon: "code" },
+  { label: "MySQL", icon: "database" },
+  { label: "VS Code", icon: "terminal" },
+];
+
 // Tombol di kartu proyek hanya tampil jika `url` sudah diisi link asli.
 // Gambar: ganti file di public/projects/ dengan screenshot desain asli.
 export const projects = [
@@ -63,7 +72,7 @@ export const projects = [
     description:
       "Website untuk mengelola menu, pesanan, dan pelanggan menggunakan PHP Native dan MySQL.",
     tech: ["PHP", "MySQL", "Bootstrap"],
-    links: [{ label: "GitHub", type: "github", url: "#" }],
+    links: [{ label: "GitHub", type: "github", url: "https://github.com/RedityaNur/restaurant-nusantara" }],
   },
   {
     title: "KantinKu",
@@ -72,7 +81,7 @@ export const projects = [
     description:
       "Desain aplikasi pemesanan makanan online yang memungkinkan pengguna melihat daftar menu, memilih makanan, melihat detail makanan, dan melakukan pemesanan.",
     tech: ["Figma"],
-    links: [{ label: "Lihat di Figma", type: "figma", url: "#" }],
+    links: [{ label: "Lihat di Figma", type: "figma", url: "https://www.figma.com/proto/uBzSaTnKZeMeAjYRCzB3tM/KANTINKU?node-id=1-5&t=ZOsp15XiC0T91kg9-1" }],
   },
   {
     title: "NutriLacta",
@@ -81,10 +90,52 @@ export const projects = [
     description:
       "Desain aplikasi pendamping ibu yang memiliki fitur timer menyusui, riwayat menyusui, grafik pertumbuhan dan perkembangan bayi, serta menu MPASI yang dilengkapi resep dan langkah-langkah pembuatannya.",
     tech: ["Figma"],
-    links: [{ label: "Lihat di Figma", type: "figma", url: "#" }],
+    links: [{ label: "Lihat di Figma", type: "figma", url: "https://www.figma.com/proto/Tbb4LZ5wt5w4zXYl883gqk/NutriLacta?node-id=0-1&t=OUxBcGv5ihtIono3-1" }],
+  },
+  {
+    title: "Tugas Website Praktikum Teknologi Cloud Computing",
+    category: "Tugas Praktikum",
+    image: "/projects/tugas-website.png",
+    description: "Tugas website untuk praktikum Teknologi Cloud Computing.",
+    tech: [],
+    links: [{ label: "GitHub", type: "github", url: "https://github.com/RedityaNur/tugas-website" }],
+  },
+  {
+    title: "Aplikasi Web Newton-Raphson",
+    category: "Web Development",
+    image: "/projects/newton-raphson.png",
+    description: "Aplikasi web untuk perhitungan dengan metode Newton-Raphson.",
+    tech: [],
+    links: [{ label: "GitHub", type: "github", url: "https://github.com/RedityaNur/AplikasiWeb_Newton-Raphson" }],
   },
 ];
-export const certificates = [];
+export const certificates = [
+  {
+    title: "Spec-Driven Development dengan Kiro",
+    issuer: "Dicoding",
+    date: "21 Oktober 2026",
+    file: "/certificates/sertifikat1.pdf",
+  },
+  {
+    title: "Belajar Dasar Cloud dan Gen AI di AWS",
+    issuer: "Dicoding",
+    date: "03 November 2026",
+    file: "/certificates/sertifikat2.pdf",
+  },
+  {
+    title: "Memulai Pemrograman dengan Python",
+    issuer: "Dicoding",
+    date: "23 November 2026",
+    file: "/certificates/sertifikat3.pdf",
+  },
+  {
+    title:
+      "Sertifikat Kuliah Umum: Strategi Cerdas Mengelola Literatur Ilmiah Menggunakan Mendeley (Batch-2)",
+    issuer: "Prodi Teknik Informatika & HMPS TI STMIK Palangka Raya",
+    date: "4 April 2026",
+    file: "/certificates/sertifikat4.pdf",
+  },
+];
 
 
 export const experiences = [
@@ -123,5 +174,18 @@ export const experiences = [
     title: "Praktik Kerja Lapangan – Youvee Komputer",
     description:
       "Melakukan pengecekan dan perbaikan komputer maupun laptop, mengganti komponen, serta memberikan pelayanan kepada pelanggan.",
+  },
+];
+
+export const organizations = [
+  {
+    year: "2024 – Sekarang",
+    title: "Staf Divisi Internal – HIMAFORKA",
+    description: "Membantu pelaksanaan kegiatan, berkoordinasi dengan anggota dan panitia dalam persiapan acara, serta berpartisipasi dalam kegiatan organisasi dan kepanitiaan.",
+  },
+  {
+    year: "Januari 2021 – Januari 2024",
+    title: "Bendahara – Karang Taruna",
+    description: "Menyusun rancangan anggaran kegiatan, mencatat pemasukan dan pengeluaran kas, serta membuat dan merekap laporan keuangan organisasi.",
   },
 ];

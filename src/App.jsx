@@ -1,4 +1,5 @@
 import { MotionConfig } from "framer-motion";
+import StarsBackground from "./components/StarsBackground";
 import Navbar from "./components/Navbar";
 import Home from "./components/Home";
 import About from "./components/About";
@@ -12,15 +13,18 @@ import BackToTop from "./components/BackToTop";
 function App() {
   return (
     <MotionConfig reducedMotion="user">
-      <Navbar />
-      <Home />
-      <About />
-      <Projects />
-      <Certificates />
-      <Experience />
-      <Contact />
-      <Footer />
-      <BackToTop />
+      <StarsBackground />
+      <div className="relative z-10">
+        <Navbar />
+        <Home />
+        <About />
+        <Projects />
+        <Certificates />
+        <Experience />
+        <Contact />
+        <Footer />
+        <BackToTop />
+      </div>
     </MotionConfig>
   );
 }

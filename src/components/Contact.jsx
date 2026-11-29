@@ -78,7 +78,7 @@ function Contact() {
   ].filter((item) => item.href.startsWith("mailto:") || hasLink(item.href));
 
   return (
-    <section id="contact" className="py-20 md:py-28 bg-cream">
+    <section id="contact" className="py-20 md:py-28">
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         <SectionTitle eyebrow="Kontak">Contact Me</SectionTitle>
 

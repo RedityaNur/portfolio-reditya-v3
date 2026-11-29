@@ -12,7 +12,7 @@ const icons = {
 
 function About() {
   return (
-    <section id="about" className="bg-sand/60 pt-24 sm:pt-32 pb-20 md:pb-28">
+    <section id="about" className="bg-sand/40 pt-24 sm:pt-32 pb-20 md:pb-28">
       <motion.div
         className="max-w-5xl mx-auto px-5 sm:px-8"
         initial={{ opacity: 0, y: 24 }}
@@ -22,7 +22,7 @@ function About() {
         <SectionTitle eyebrow="Profil" children="Tentang Saya" />
 
         {/* Paragraf tentang */}
-        <div className="mt-10 md:mt-16 max-w-3xl space-y-4 text-cocoa-500 leading-8">
+        <div className="mt-10 md:mt-16 max-w-3xl space-y-4 text-justify hyphens-auto text-cocoa-500 leading-8">
           <p>
             Saya memiliki ketertarigen pada dunia teknologi, khususnya UI/UX Design dan Web Design. Selama menjalani perkuliahan, saya telah mempelajari berbagai hal seputar teknologi informasi dan mengerjakan beberapa proyek, baik secara individu maupun kelompok.
           </p>
@@ -61,6 +61,7 @@ function About() {
             );
           })}
         </div>
+
       </motion.div>
     </section>
   );

@@ -1,12 +1,13 @@
 import { motion } from "framer-motion";
 import { Typewriter } from "react-simple-typewriter";
 import { FaDownload } from "react-icons/fa";
+import SkillsRow from "./SkillsRow";
 import { assetUrl } from "../utils";
 import { profile } from "../data/profile";
 
 function Home() {
   return (
-    <section id="home" className="bg-cream min-h-[100svh] pt-20 sm:pt-28">
+    <section id="home" className="min-h-[100svh] pt-20 sm:pt-28">
       <motion.div
         className="max-w-5xl mx-auto px-5 sm:px-8"
         initial={{ opacity: 0, y: 24 }}
@@ -65,6 +66,7 @@ function Home() {
                 Download CV
               </a>
             </div>
+            <SkillsRow />
           </div>
         </div>
       </motion.div>
