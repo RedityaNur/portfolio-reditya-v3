@@ -1,4 +1,3 @@
-import { useState } from "react";
 import SectionTitle from "./SectionTitle";
 import { profile } from "../data/profile";
 import { hasLink } from "../utils";
@@ -50,90 +49,70 @@ const SendIcon = () => (
   </svg>
 );
 
-const inputClass =
-  "w-full border border-line bg-cream p-3 rounded-xl text-cocoa-900 placeholder:text-cocoa-300 focus:bg-white focus:border-gold-500 focus:outline-none focus:ring-2 focus:ring-gold-100 transition";
+const icons = [
+  {
+    component: MailIcon,
+    label: "Email",
+    href: `mailto:${profile.email}`,
+  },
+  {
+    component: LinkedinIcon,
+    label: "LinkedIn",
+    href: profile.linkedin.url,
+  },
+  {
+    component: InstagramIcon,
+    label: "Instagram",
+    href: profile.instagram.url,
+  },
+  {
+    component: GithubIcon,
+    label: "GitHub",
+    href: profile.github.url,
+  },
+].filter((item) => item.href.startsWith("mailto:") || hasLink(item.href));
 
 function Contact() {
-  const [form, setForm] = useState({ name: "", email: "", message: "" });
-
-  const onChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
-
-  // Tanpa backend: membuka aplikasi email dengan pesan yang sudah terisi.
-  const onSubmit = (e) => {
-    e.preventDefault();
-    const subject = `Pesan dari ${form.name} (portfolio)`;
-    const body = `${form.message}\n\n— ${form.name}\n${form.email}`;
-    window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(
-      subject
-    )}&body=${encodeURIComponent(body)}`;
-  };
-
-  // Urutan: Email, LinkedIn, Instagram (Instagram paling bawah).
-  // GitHub hanya tampil jika URL asli sudah diisi.
-  const items = [
-    { Icon: MailIcon, text: profile.email, href: `mailto:${profile.email}` },
-    { Icon: LinkedinIcon, text: profile.linkedin.label, href: profile.linkedin.url },
-    { Icon: InstagramIcon, text: profile.instagram.label, href: profile.instagram.url },
-    { Icon: GithubIcon, text: profile.github.label, href: profile.github.url },
-  ].filter((item) => item.href.startsWith("mailto:") || hasLink(item.href));
-
   return (
     <section id="contact" className="py-20 md:py-28">
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         <SectionTitle eyebrow="Kontak">Contact Me</SectionTitle>
 
-        <div className="grid md:grid-cols-2 gap-10 md:gap-14">
-          {/* Informasi */}
-          <div>
-            <h3 className="text-2xl sm:text-3xl font-semibold text-cocoa-900 mb-5">
-              Mari Terhubung
-            </h3>
+        {/* Ikontak horizontal - hanya ikon, tanpa teks */}
+        <div className="flex flex-col md:flex-row items-center justify-center gap-10 md:gap-14 mb-8">
+          {icons.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              target={item.href.startsWith("http") ? "_blank" : undefined}
+              rel="noopener noreferrer"
+              aria-label={item.label}
+              title={item.label}
+              className="flex items-center justify-center p-1 cursor-pointer"
+            >
+              <span
+                className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-gold-100 transition-all duration-150 hover:bg-cocoa-800 hover:text-gold-400 hover:translate-y-1 hover:scale-115 active:scale-95 focus-visible:bg-cocoa-800 focus-visible:text-gold-400 focus-visible:translate-y-1 focus-visible:scale-115 focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2"
+              >
+                {item.component()}
+              </span>
+            </a>
+          ))}
+        </div>
 
-            <p className="text-cocoa-500 leading-8 mb-8">
-              Terima kasih telah mengunjungi portfolio saya. Jika ingin bekerja sama
-              atau memiliki pertanyaan, silakan hubungi saya melalui kontak berikut.
-            </p>
+        {/* Form kontak - tetap dijaga agar tidakubah bagian lain halaman */}
+        <div className="bg-white/80 p-6 sm:p-8 rounded-3xl border border-line shadow-xl shadow-cocoa-900/5">
+          <h3 className="text-2xl sm:text-3xl font-semibold text-cocoa-900 mb-5">Hubungi Saya</h3>
 
-            <ul className="space-y-3">
-              {items.map((item) => {
-                const { Icon, text, href } = item;
-                return (
-                  <li key={href}>
-                    <a
-                      href={href}
-                      target={href.startsWith("http") ? "_blank" : undefined}
-                      rel="noreferrer"
-                      className="group flex items-center gap-4 rounded-2xl border border-line bg-white/70 p-4 hover:border-gold-400 hover:shadow-md hover:shadow-cocoa-900/5 transition"
-                    >
-                      {/* Kotak ikon: HANYA berisi ikon */}
-                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gold-100 text-gold-600 transition group-hover:bg-cocoa-800 group-hover:text-gold-400">
-                        <Icon />
-                      </span>
-                      {/* Teks: elemen terpisah di sebelah kanan ikon */}
-                      <span className="min-w-0 flex-1 break-words text-cocoa-700">{text}</span>
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-
-          {/* Form */}
-          <form
-            onSubmit={onSubmit}
-            className="bg-white/80 p-6 sm:p-8 rounded-3xl border border-line shadow-xl shadow-cocoa-900/5"
-          >
+          <form>
             <label className="block mb-5">
               <span className="block text-sm font-semibold text-cocoa-800 mb-2">Nama</span>
               <input
                 type="text"
                 name="name"
                 required
-                value={form.name}
-                onChange={onChange}
                 placeholder="Nama"
                 autoComplete="name"
-                className={inputClass}
+                className="w-full border border-line bg-cream p-3 rounded-xl text-cocoa-900 placeholder:text-cocoa-300 focus:bg-white focus:border-gold-500 focus:outline-none focus:ring-2 focus:ring-gold-100 transition"
               />
             </label>
 
@@ -143,11 +122,9 @@ function Contact() {
                 type="email"
                 name="email"
                 required
-                value={form.email}
-                onChange={onChange}
                 placeholder="Email"
                 autoComplete="email"
-                className={inputClass}
+                className="w-full border border-line bg-cream p-3 rounded-xl text-cocoa-900 placeholder:text-cocoa-300 focus:bg-white focus:border-gold-500 focus:outline-none focus:ring-2 focus:ring-gold-100 transition"
               />
             </label>
 
@@ -157,10 +134,8 @@ function Contact() {
                 name="message"
                 required
                 rows="5"
-                value={form.message}
-                onChange={onChange}
                 placeholder="Pesan"
-                className={inputClass}
+                className="w-full border border-line bg-cream p-3 rounded-xl text-cocoa-900 placeholder:text-cocoa-300 focus:bg-white focus:border-gold-500 focus:outline-none focus:ring-2 focus:ring-gold-100 transition"
               />
             </label>
 
