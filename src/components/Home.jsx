@@ -58,7 +58,7 @@ function Home() {
                 
               </a>
               <a
-                href={assetUrl(profile.cv)}
+                href={`${assetUrl(profile.cv)}?v=${profile.cvVersion}`}
                 download={profile.cvFileName}
                 className="inline-flex items-center justify-center rounded-full border-2 border-cocoa-800 px-7 py-3 font-semibold text-cocoa-800 hover:bg-cocoa-800 hover:text-cream transition-colors"
               >

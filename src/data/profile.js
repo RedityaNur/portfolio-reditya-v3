@@ -22,6 +22,7 @@ export const profile = {
   photo: "/profile.png", // letakkan foto kamu di public/profile.png
   cv: "/cv.pdf",
   cvFileName: "CV-Reditya-Nur-Karomah.pdf",
+  cvVersion: 2,
   email: "redityakaromah53@gmail.com",
   // TODO: ganti dengan link asli kamu
   github: { label: "github.com/RedityaNur", url: "https://github.com/RedityaNur" },
@@ -134,6 +135,12 @@ export const certificates = [
     issuer: "Prodi Teknik Informatika & HMPS TI STMIK Palangka Raya",
     date: "4 April 2026",
     file: "/certificates/sertifikat4.pdf",
+  },
+  {
+    title: "Peserta Kompetisi UI/UX - BEM FTI Competition",
+    issuer: "BEM Fakultas Teknologi Informati UNISKA",
+    date: "Oktober 2026",
+    file: "/certificates/sertifikat5.pdf",
   },
 ];
 
